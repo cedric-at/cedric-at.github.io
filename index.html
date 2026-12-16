@@ -2,131 +2,315 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Cedric Anthony Terance - CSIE, National Taiwan University</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cedric Anthony Terance — CSIE, National Taiwan University</title>
   <style>
     :root {
-      --bg-color: #ffffff;
-      --text-color: #333333;
-      --heading-color: #2c3e50;
-      --link-color: #19b2d1;
-      --border-color: #eee;
-      --secondary-text: #555;
-      --footer-color: #777;
-      --profile-bg: #f5f5f5;
+      --bg-color: #f8fafc;
+      --surface-color: #ffffff;
+      --surface-hover: #f1f5f9;
+      --text-color: #1e293b;
+      --heading-color: #0f172a;
+      --secondary-text: #475569;
+      --muted-text: #64748b;
+      --accent-color: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --border-color: #e2e8f0;
+      --avatar-bg: #eef2f6;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 1px 2px rgba(15, 23, 42, 0.03);
+      --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.07);
     }
 
     body.dark {
-      --bg-color: #121212;
-      --text-color: #f0f0f0;
-      --heading-color: #ffffff;
-      --link-color: #4fc3f7;
-      --border-color: #444;
-      --secondary-text: #ccc;
-      --footer-color: #999;
-      --profile-bg: #333333;
+      --bg-color: #0b1120;
+      --surface-color: #131c31;
+      --surface-hover: #1b2640;
+      --text-color: #e2e8f0;
+      --heading-color: #f8fafc;
+      --secondary-text: #cbd5e1;
+      --muted-text: #94a3b8;
+      --accent-color: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --border-color: #1e293b;
+      --avatar-bg: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+      --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     body {
       background-color: var(--bg-color);
       color: var(--text-color);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
-      max-width: 800px;
+      line-height: 1.65;
+      margin: 0;
+      padding: 40px 20px 60px;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .container {
+      max-width: 820px;
       margin: 0 auto;
-      padding: 20px;
-      transition: background-color 0.3s, color 0.3s;
     }
 
-    h1, h2, h3 {
-      color: var(--heading-color);
-    }
-
-    h2 {
-      border-bottom: 1px solid var(--border-color);
-      padding-bottom: 5px;
-      margin-top: 30px;
-    }
-
-    a {
-      color: var(--link-color);
-      text-decoration: none;
-    }
-
-    .profile-container {
+    /* Top Bar */
+    .top-bar {
       display: flex;
-      align-items: flex-start;
-      margin-bottom: 30px;
+      justify-content: flex-end;
+      margin-bottom: 16px;
+    }
+
+    .theme-toggle {
+      background: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text-color);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .theme-toggle:hover {
+      background-color: var(--surface-hover);
+      transform: translateY(-1px);
+    }
+
+    /* Hero / Profile Card */
+    .profile-card {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 28px;
     }
 
     .profile-image {
-      width: 150px;
-      height: 150px;
-      margin-right: 30px;
-      background-color: var(--profile-bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 152px;
+      height: 152px;
+      flex-shrink: 0;
       border-radius: 50%;
+      background-color: var(--avatar-bg);
+      border: 3px solid var(--accent-soft);
       overflow: hidden;
+      box-shadow: var(--shadow-sm);
     }
 
     .profile-image img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 50%;
+      object-position: center top;
+      display: block;
     }
 
     .profile-text {
       flex: 1;
     }
 
-    footer {
-      margin-top: 50px;
-      font-size: 0.8em;
-      color: var(--footer-color);
-      text-align: center;
+    .profile-text h1 {
+      margin: 0 0 6px;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--heading-color);
+      letter-spacing: -0.02em;
     }
 
-    .theme-toggle {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      background: none;
-      border: none;
-      font-size: 1.5em;
-      cursor: pointer;
+    .role-subtitle {
+      margin: 0 0 16px;
+      color: var(--secondary-text);
+      font-size: 1rem;
+    }
+
+    .role-subtitle strong {
+      color: var(--heading-color);
+      font-weight: 600;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--accent-color);
+      background-color: var(--accent-soft);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .social-btn:hover {
+      background-color: var(--accent-color);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    body.dark .social-btn:hover {
+      color: #0b1120;
+    }
+
+    .social-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+    }
+
+    /* Sections */
+    section {
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 26px 32px;
+      margin-bottom: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--heading-color);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .about-text {
+      margin: 0;
       color: var(--text-color);
-      transition: color 0.3s;
+      font-size: 1rem;
     }
 
-    .theme-toggle:hover {
-      opacity: 0.7;
+    /* Research Interests Tags */
+    .tags-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .news-section {
-      margin-top: 20px;
+    .tag-pill {
+      background-color: var(--surface-hover);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .tag-pill:hover {
+      border-color: var(--accent-color);
+      color: var(--accent-color);
+    }
+
+    /* Education */
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .edu-title {
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--heading-color);
+      margin: 0 0 4px;
+    }
+
+    .edu-school {
+      color: var(--secondary-text);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+
+    .edu-date {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-color);
+      background-color: var(--accent-soft);
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Featured Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 20px;
+      border-left: 2px solid var(--border-color);
+      margin-left: 6px;
+    }
+
+    .timeline-group {
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .timeline-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-group::before {
+      content: "";
+      position: absolute;
+      left: -26px;
+      top: 5px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--accent-color);
+      border: 2px solid var(--surface-color);
     }
 
     .news-date {
-      font-size: 0.8em;
-      color: var(--secondary-text);
-      font-weight: bold;
-      margin-top: 20px;
+      font-size: 0.8rem;
+      color: var(--muted-text);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .news-badge {
-      background-color: #ccc;
-      color: #fff;
-      padding: 2px 6px;
-      font-size: 0.7em;
-      margin-left: 8px;
+      background-color: var(--accent-color);
+      color: #ffffff;
+      padding: 2px 7px;
+      font-size: 0.68rem;
       border-radius: 4px;
+      font-weight: 700;
     }
 
     body.dark .news-badge {
-      background-color: #666;
+      color: #0b1120;
     }
 
     .news-card {
@@ -135,174 +319,260 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background-color: var(--profile-bg);
-      border-left: 4px solid var(--link-color);
-      padding: 10px 15px;
-      margin: 10px 0;
-      border-radius: 5px;
-      font-size: 0.95em;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
-      transition: background-color 0.2s;
+      gap: 12px;
+      background-color: var(--bg-color);
+      border: 1px solid var(--border-color);
+      border-left: 3px solid var(--accent-color);
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: background-color 0.2s, transform 0.15s, box-shadow 0.2s;
+    }
+
+    .news-card:last-child {
+      margin-bottom: 0;
     }
 
     .news-card:hover {
-      background-color: var(--border-color);
+      background-color: var(--surface-hover);
+      transform: translateX(3px);
+      box-shadow: var(--shadow-sm);
     }
 
     .news-content {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .news-content img {
       width: 20px;
       height: auto;
-      vertical-align: middle;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .news-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
     .news-count {
-      background-color: var(--border-color);
-      color: var(--secondary-text);
-      border-radius: 12px;
-      padding: 2px 8px;
-      font-weight: bold;
-      font-size: 0.8em;
+      background-color: var(--surface-hover);
+      border: 1px solid var(--border-color);
+      color: var(--muted-text);
+      border-radius: 999px;
+      padding: 2px 9px;
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+
+    .ext-arrow {
+      color: var(--muted-text);
+      font-size: 0.85rem;
+    }
+
+    footer {
+      margin-top: 36px;
+      font-size: 0.85rem;
+      color: var(--muted-text);
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .profile-card {
+        flex-direction: column;
+        text-align: center;
+        padding: 24px 20px;
+        gap: 20px;
+      }
+
+      .social-links {
+        justify-content: center;
+      }
+
+      section {
+        padding: 22px 20px;
+      }
     }
   </style>
 </head>
 <body>
-  <button class="theme-toggle" onclick="toggleTheme()" id="themeToggleBtn" aria-label="Toggle theme">🌙</button>
-
-  <div class="profile-container">
-    <div class="profile-image">
-      <img src="https://i.ibb.co/XfJFN3y0/DSCF7465copy.jpg" alt="Cedric Photo">
+  <div class="container">
+    <div class="top-bar">
+      <button class="theme-toggle" onclick="toggleTheme()" id="themeToggleBtn" aria-label="Toggle color theme">
+        <span id="themeIcon">🌙</span>
+        <span id="themeLabel">Dark Mode</span>
+      </button>
     </div>
-    <div class="profile-text">
-      <h1>Cedric Anthony Terance</h1>
-      <div class="contact-info">
-        <p>Student<br>
-          Department of Computer Science and Information Engineering (CSIE)<br>
-          National Taiwan University</p>
-        <p>
-          <a href="mailto:cedricntu0921@gmail.com">
-            <img src="https://img.icons8.com/ios-glyphs/30/000000/new-post.png" 
-                 alt="Email" style="width:30px;height:30px;filter: invert(57%) sepia(92%) saturate(2747%) hue-rotate(152deg) brightness(94%) contrast(89%);">
-          </a> &nbsp;
-        
-          <a href="https://drive.google.com/file/d/1kg19JiKmXOlr75k5IBaZ8Vue2qj5uZ-M/view?usp=sharing" target="_blank">
-            <img src="https://img.icons8.com/ios-glyphs/30/000000/resume.png" 
-                 alt="CV" style="width:30px;height:30px;filter: invert(57%) sepia(92%) saturate(2747%) hue-rotate(152deg) brightness(94%) contrast(89%);">
-          </a> &nbsp;
-        
-          <a href="https://www.linkedin.com/in/cedric-at" target="_blank">
-            <img src="https://img.icons8.com/ios-glyphs/30/000000/linkedin.png" 
-                 alt="LinkedIn" style="width:30px;height:30px;filter: invert(57%) sepia(92%) saturate(2747%) hue-rotate(152deg) brightness(94%) contrast(89%);">
-          </a>
-        </p>
+
+    <header class="profile-card">
+      <div class="profile-image">
+        <!-- Place pasfoto2026.jpg in the same folder as this index.html file -->
+        <img src="pasfoto2026.jpg" alt="Cedric Anthony Terance">
       </div>
-    </div>
+      <div class="profile-text">
+        <h1>Cedric Anthony Terance</h1>
+        <p class="role-subtitle">
+          Student, Department of Computer Science and Information Engineering (CSIE)<br>
+          <strong>National Taiwan University</strong>
+        </p>
+        <div class="social-links">
+          <a href="mailto:cedricntu0921@gmail.com" class="social-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            Email
+          </a>
+          <a href="https://drive.google.com/file/d/1kg19JiKmXOlr75k5IBaZ8Vue2qj5uZ-M/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="social-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg>
+            CV
+          </a>
+          <a href="https://www.linkedin.com/in/cedric-at" target="_blank" rel="noopener noreferrer" class="social-btn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>About</h2>
+      <p class="about-text">
+        I am currently a student in the Department of Computer Science and Information Engineering (CSIE) at National Taiwan University (NTU).
+      </p>
+    </section>
+
+    <section>
+      <h2>Research Interests</h2>
+      <div class="tags-grid">
+        <span class="tag-pill">Pervasive Intelligence</span>
+        <span class="tag-pill">Internet of Smart Things</span>
+        <span class="tag-pill">V2X Communication & Smart Mobility</span>
+        <span class="tag-pill">Distributed Intelligence & Artificial Intelligence</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="edu-item">
+        <div>
+          <p class="edu-title">B.S. in Computer Science and Information Engineering</p>
+          <p class="edu-school">National Taiwan University, Taipei, Taiwan</p>
+        </div>
+        <span class="edu-date">2021 – Present</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Featured</h2>
+      <div class="timeline">
+        <div class="timeline-group">
+          <div class="news-date">NOV 2019 <span class="news-badge">LATEST</span></div>
+          <a href="https://cys.or.id/news/shownews/22_young_scientists_competition_in_north_sumatera" target="_blank" rel="noopener noreferrer" class="news-card" data-id="news-2019-11">
+            <span class="news-content">
+              <img src="https://flagcdn.com/w20/id.png" alt="Indonesia">
+              <span>Young Scientists Competition in North Sumatera</span>
+            </span>
+            <span class="news-meta">
+              <span class="news-count" title="Clicks">0</span>
+              <span class="ext-arrow">↗</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="timeline-group">
+          <div class="news-date">AUG 2019</div>
+          <a href="https://www.youtube.com/watch?v=986xf9vN9Hw" target="_blank" rel="noopener noreferrer" class="news-card" data-id="news-2019-08">
+            <span class="news-content">
+              <img src="https://flagcdn.com/w20/tw.png" alt="Taiwan">
+              <span>NTU Science Innovation School for Global Young Scientists</span>
+            </span>
+            <span class="news-meta">
+              <span class="news-count" title="Clicks">0</span>
+              <span class="ext-arrow">↗</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="timeline-group">
+          <div class="news-date">DEC 2018</div>
+          <a href="https://en.tempo.co/read/924174/indonesian-students-soar-in-international-research-competition" target="_blank" rel="noopener noreferrer" class="news-card" data-id="news-2018-12-tempo">
+            <span class="news-content">
+              <img src="https://flagcdn.com/w20/th.png" alt="Thailand">
+              <span>Indonesian Students Soar in International Research Competition</span>
+            </span>
+            <span class="news-meta">
+              <span class="news-count" title="Clicks">0</span>
+              <span class="ext-arrow">↗</span>
+            </span>
+          </a>
+          <a href="https://www.facebook.com/centerforyoungscientists/posts/pfbid0Mn5nd33Uq8hnZGgJHKorUhRbNZknYZFnR5uuijgiac5cvLAmt9CDFUSrDaSXx2Vql?rdid=v7JBIzWlOxNxMY18" target="_blank" rel="noopener noreferrer" class="news-card" data-id="news-2018-12-apcys">
+            <span class="news-content">
+              <img src="https://flagcdn.com/w20/th.png" alt="Thailand">
+              <span>Congratulations to the students and teachers for the excellent achievements in APCYS 2018 🏆</span>
+            </span>
+            <span class="news-meta">
+              <span class="news-count" title="Clicks">0</span>
+              <span class="ext-arrow">↗</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="timeline-group">
+          <div class="news-date">OCT 2017</div>
+          <a href="https://www.facebook.com/centerforyoungscientists/posts/pfbid027HpURFaEgczZEoubq46gkXQbLCAtPnhJWbk4BCpDPkwP7DNVD3gKeFPe4zMSiRAJl?rdid=HfcBoi8V2AzMACht" target="_blank" rel="noopener noreferrer" class="news-card" data-id="news-2017-10">
+            <span class="news-content">
+              <img src="https://flagcdn.com/w20/id.png" alt="Indonesia">
+              <span>Research competition in Medan. LPBSU2017. Road to ICYS 2018 (Serbia) and APCYS 2018 (Thailand)</span>
+            </span>
+            <span class="news-meta">
+              <span class="news-count" title="Clicks">0</span>
+              <span class="ext-arrow">↗</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Last updated: December 2026</p>
+    </footer>
   </div>
-
-  <p>I am currently a student in the Department of Computer Science and Information Engineering (CSIE), National Taiwan University.</p>
-
-  <h2>Research Interests</h2>
-  <p>Pervasive Intelligence, Internet of Smart Things, V2X Communication and Smart Mobility, Distributed Intelligence and Artificial Intelligence</p>
-
-  <h2>Education</h2>
-  <ul>
-    <li>B.S., Computer Science and Information Engineering, National Taiwan University, Taipei, Taiwan (2021 - present)</li>
-  </ul>
-  
-  <h2>Featured</h2>
-  <div class="news-section">
-    <div class="news-date">NOV 2019 <span class="news-badge">LATEST</span></div>
-    <a href="https://cys.or.id/news/shownews/22_young_scientists_competition_in_north_sumatera" class="news-card" data-id="news1">
-      <span class="news-content">
-        <img src="https://flagcdn.com/w20/id.png" alt="Indonesia">
-        Young Scientists Competition in North Sumatera
-      </span>
-      <span class="news-count">0</span>
-    </a>
-
-    <div class="news-date">AUG 2019</div>
-    <a href="https://www.youtube.com/watch?v=986xf9vN9Hw" class="news-card" data-id="news2">
-      <span class="news-content">
-        <img src="https://flagcdn.com/w20/tw.png" alt="Taiwan">
-        NTU Science Innovation School for Global Young Scientists
-      </span>
-      <span class="news-count">0</span>
-    </a>
-
-    <div class="news-date">DEC 2018</div>
-    <a href="https://en.tempo.co/read/924174/indonesian-students-soar-in-international-research-competition" class="news-card" data-id="news3">
-      <span class="news-content">
-        <img src="https://flagcdn.com/w20/th.png" alt="Thailand">
-        Indonesian Students Soar in International Research Competition
-      </span>
-      <span class="news-count">0</span>
-    </a>
-  </div>
-  <a href="https://www.facebook.com/centerforyoungscientists/posts/pfbid0Mn5nd33Uq8hnZGgJHKorUhRbNZknYZFnR5uuijgiac5cvLAmt9CDFUSrDaSXx2Vql?rdid=v7JBIzWlOxNxMY18" class="news-card" data-id="news3">
-      <span class="news-content">
-        <img src="https://flagcdn.com/w20/th.png" alt="Thailand">
-        Congratulations to the students and teachers for the excellent achievements in APCYS 2018 🏆
-      </span>
-      <span class="news-count">0</span>
-    </a>
-  </div>
-  
-  <div class="news-date">OCT 2017</div>
-    <a href="https://www.facebook.com/centerforyoungscientists/posts/pfbid027HpURFaEgczZEoubq46gkXQbLCAtPnhJWbk4BCpDPkwP7DNVD3gKeFPe4zMSiRAJl?rdid=HfcBoi8V2AzMACht" class="news-card" data-id="news1">
-      <span class="news-content">
-        <img src="https://flagcdn.com/w20/id.png" alt="Indonesia">
-        Research competition in Medan. LPBSU2017. Road to ICYS 2018 (Serbia) and APCYS 2018 (Thailand)
-      </span>
-      <span class="news-count">0</span>
-    </a>
-  
-  <footer>
-    <p>Last updated: July 2025</p>
-  </footer>
 
   <script>
-    // Theme toggle
+    function applyTheme(isDark) {
+      document.body.classList.toggle("dark", isDark);
+      document.getElementById("themeIcon").textContent = isDark ? "☀️" : "🌙";
+      document.getElementById("themeLabel").textContent = isDark ? "Light Mode" : "Dark Mode";
+    }
+
     document.addEventListener("DOMContentLoaded", () => {
       const savedTheme = localStorage.getItem("theme");
-      const isDark = savedTheme === "dark";
+      const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const isDark = savedTheme ? savedTheme === "dark" : prefersDark;
+      applyTheme(isDark);
 
-      if (isDark) {
-        document.body.classList.add("dark");
-        document.getElementById("themeToggleBtn").textContent = "☀️";
-      }
-
-      // Load view counts from localStorage
       document.querySelectorAll(".news-card").forEach(card => {
         const id = card.getAttribute("data-id");
         const count = localStorage.getItem(`count-${id}`) || "0";
         card.querySelector(".news-count").textContent = count;
+
+        card.addEventListener("click", () => {
+          const countKey = `count-${id}`;
+          const nextCount = parseInt(localStorage.getItem(countKey) || "0", 10) + 1;
+          localStorage.setItem(countKey, nextCount);
+          card.querySelector(".news-count").textContent = nextCount;
+        });
       });
     });
 
     function toggleTheme() {
-      const body = document.body;
-      const btn = document.getElementById("themeToggleBtn");
-      const isDark = body.classList.toggle("dark");
-      btn.textContent = isDark ? "☀️" : "🌙";
+      const isDark = !document.body.classList.contains("dark");
+      applyTheme(isDark);
       localStorage.setItem("theme", isDark ? "dark" : "light");
     }
-
-    // Increment view count
-    document.querySelectorAll(".news-card").forEach(card => {
-      card.addEventListener("click", function () {
-        const id = card.getAttribute("data-id");
-        const countKey = `count-${id}`;
-        let count = parseInt(localStorage.getItem(countKey) || "0", 10);
-        count += 1;
-        localStorage.setItem(countKey, count);
-        card.querySelector(".news-count").textContent = count;
-      });
-    });
   </script>
 </body>
 </html>
