@@ -58,31 +58,77 @@
       margin: 0 auto;
     }
 
-    /* Top Bar */
+    /* Top Bar & Theme Slider */
     .top-bar {
       display: flex;
       justify-content: flex-end;
       margin-bottom: 16px;
     }
 
-    .theme-toggle {
-      background: var(--surface-color);
-      border: 1px solid var(--border-color);
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-size: 0.9rem;
+    .theme-switch {
+      position: relative;
+      display: inline-block;
+      width: 56px;
+      height: 30px;
       cursor: pointer;
-      color: var(--text-color);
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: var(--shadow-sm);
-      transition: background-color 0.2s, border-color 0.2s, transform 0.15s;
     }
 
-    .theme-toggle:hover {
-      background-color: var(--surface-hover);
-      transform: translateY(-1px);
+    .theme-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+      position: absolute;
+    }
+
+    .slider {
+      position: absolute;
+      inset: 0;
+      background-color: var(--surface-color);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      left: 3px;
+      top: 3px;
+      border-radius: 50%;
+      background-color: var(--accent-color);
+      transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.25s ease;
+      z-index: 2;
+    }
+
+    .theme-switch input:checked + .slider::before {
+      transform: translateX(26px);
+    }
+
+    .theme-switch input:focus-visible + .slider {
+      outline: 2px solid var(--accent-color);
+      outline-offset: 2px;
+    }
+
+    .slider svg {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 14px;
+      height: 14px;
+      fill: var(--muted-text);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .slider .icon-sun {
+      left: 7px;
+    }
+
+    .slider .icon-moon {
+      right: 7px;
     }
 
     /* Hero / Profile Card */
@@ -403,16 +449,23 @@
 <body>
   <div class="container">
     <div class="top-bar">
-      <button class="theme-toggle" onclick="toggleTheme()" id="themeToggleBtn" aria-label="Toggle color theme">
-        <span id="themeIcon">🌙</span>
-        <span id="themeLabel">Dark Mode</span>
-      </button>
+      <label class="theme-switch" aria-label="Toggle dark mode">
+        <input type="checkbox" id="themeSwitch">
+        <span class="slider">
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0-5a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1zm0 17a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zm9-8a1 1 0 0 1-1 1h-2a1 1 0 1 1 0-2h2a1 1 0 0 1 1 1zM6 12a1 1 0 0 1-1 1H3a1 1 0 1 1 0-2h2a1 1 0 0 1 1 1zm12.36-6.36a1 1 0 0 1 0 1.41l-1.41 1.41a1 1 0 1 1-1.41-1.41l1.41-1.41a1 1 0 0 1 1.41 0zM7.05 16.95a1 1 0 0 1 0 1.41l-1.41 1.41a1 1 0 1 1-1.41-1.41l1.41-1.41a1 1 0 0 1 1.41 0zm11.31 1.41a1 1 0 0 1-1.41 0l-1.41-1.41a1 1 0 1 1 1.41-1.41l1.41 1.41a1 1 0 0 1 0 1.41zM7.05 7.05a1 1 0 0 1-1.41 0L4.22 5.64a1 1 0 1 1 1.41-1.41l1.41 1.41a1 1 0 0 1 0 1.41z"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </span>
+      </label>
     </div>
 
     <header class="profile-card">
       <div class="profile-image">
-        <!-- Place pasfoto2026.jpg in the same folder as this index.html file -->
-        <img src="pasfoto2026.jpg" alt="Cedric Anthony Terance">
+        <!-- Place IMG_5421.png in the same folder as this index.html file -->
+        <img src="IMG_5421.png" alt="Cedric Anthony Terance">
       </div>
       <div class="profile-text">
         <h1>Cedric Anthony Terance</h1>
@@ -544,8 +597,8 @@
   <script>
     function applyTheme(isDark) {
       document.body.classList.toggle("dark", isDark);
-      document.getElementById("themeIcon").textContent = isDark ? "☀️" : "🌙";
-      document.getElementById("themeLabel").textContent = isDark ? "Light Mode" : "Dark Mode";
+      const toggle = document.getElementById("themeSwitch");
+      if (toggle) toggle.checked = isDark;
     }
 
     document.addEventListener("DOMContentLoaded", () => {
@@ -553,6 +606,12 @@
       const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
       const isDark = savedTheme ? savedTheme === "dark" : prefersDark;
       applyTheme(isDark);
+
+      document.getElementById("themeSwitch").addEventListener("change", (e) => {
+        const nextDark = e.target.checked;
+        applyTheme(nextDark);
+        localStorage.setItem("theme", nextDark ? "dark" : "light");
+      });
 
       document.querySelectorAll(".news-card").forEach(card => {
         const id = card.getAttribute("data-id");
@@ -567,12 +626,6 @@
         });
       });
     });
-
-    function toggleTheme() {
-      const isDark = !document.body.classList.contains("dark");
-      applyTheme(isDark);
-      localStorage.setItem("theme", isDark ? "dark" : "light");
-    }
   </script>
 </body>
 </html>
